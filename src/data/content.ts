@@ -13,7 +13,7 @@ export const profile = {
   resumeFr: '/resume/Khaled_Lakhdher_CV_FR.pdf',
   avatar: '/khaled.jpg',
   github: 'https://github.com/KhaledLakhdher',
-  availability: 'Open to AI / LLM engineering roles · France, Europe, Gulf or remote',
+  availability: 'Available now · Open to AI / LLM engineering roles · France, Europe, Gulf or remote',
 }
 
 // Headline numbers shown under the hero. Keep them verifiable from the projects below.
@@ -37,7 +37,7 @@ export const experiences: Experience[] = [
   {
     role: 'AI Engineer',
     company: 'CTT - Carthage Training & Technologies',
-    period: 'August 2026 - Present',
+    period: 'August 2026 - November 2026',
     location: 'Hammamet, Tunisia',
     bullets: [
       "Continued on Hotel Mind full-time after the end-of-studies internship, shipping new features and migrating the platform's data layer onto Nextcloud.",
@@ -57,7 +57,7 @@ export const experiences: Experience[] = [
   },
   {
     role: 'Artificial Intelligence Developer Intern',
-    company: 'CTT - Carthage Training & Technologies',
+    company: 'Officent IT',
     period: 'July 2025 - September 2025',
     location: 'Hammamet, Tunisia',
     bullets: [

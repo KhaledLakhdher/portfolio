@@ -58,16 +58,16 @@ Email: ing.khaledlakhdher@gmail.com
 
 **Title:** AI Engineer
 **Company:** CTT - Carthage Training & Technologies
-**Dates:** Aug 2026 - Present
+**Dates:** Aug 2026 - Nov 2026
 **Location:** Hammamet, Tunisia
-**Note:** Converted to a full-time contract after the end-of-studies internship on the same project. On LinkedIn, check "I currently work here" so it shows as ongoing.
+**Note:** Converted to a full-time contract after the end-of-studies internship on the same project. Ended Nov 2026: on LinkedIn, UNcheck "I currently work here" and set the end date to Nov 2026.
 
 ```
-Continuing full-time on Hotel Mind, the multilingual multi-agent hotel search
+Continued full-time on Hotel Mind, the multilingual multi-agent hotel search
 and booking assistant built during my end-of-studies internship.
 
-• Shipping new features on the live assistant.
-• Migrating the platform's data layer onto Nextcloud.
+• Shipped new features on the live assistant.
+• Migrated the platform's data layer onto Nextcloud.
 
 Stack: LangChain, LangGraph, Multi-Agent, FastAPI, Next.js
 ```
@@ -101,7 +101,7 @@ Stack: LangChain, LangGraph, Multi-Agent, FastAPI, Next.js, SOAP
 ## Experience #2
 
 **Title:** Artificial Intelligence Developer Intern
-**Company:** CTT - Carthage Training & Technologies
+**Company:** Officent IT
 **Dates:** Jul 2025 - Sep 2025
 **Location:** Hammamet, Tunisia
 
