@@ -1,12 +1,14 @@
 import { Linkedin, Mail, ArrowUp } from 'lucide-react'
-import { profile } from '../data/content'
+import { useLang } from '../i18n'
 
 export default function Footer() {
+  const { t, c } = useLang()
+  const profile = c.profile
   return (
     <footer className="border-t border-line py-5">
       <div className="container-x flex flex-col items-center justify-between gap-4 sm:flex-row">
         <p className="text-sm text-muted">
-          © {new Date().getFullYear()} {profile.name}. Built with React, Three.js &amp; Tailwind.
+          © {new Date().getFullYear()} {profile.name}. {t.footer.built}
         </p>
 
         <div className="flex items-center gap-4">
@@ -28,7 +30,7 @@ export default function Footer() {
           </a>
           <a
             href="#top"
-            aria-label="Back to top"
+            aria-label={t.footer.top}
             className="grid h-9 w-9 place-items-center rounded-full border border-line text-muted transition hover:border-navy/40 hover:text-navy"
           >
             <ArrowUp size={16} />

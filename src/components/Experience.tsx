@@ -1,20 +1,21 @@
 import { Briefcase } from 'lucide-react'
 import SectionHeader from './ui/SectionHeader'
 import Reveal from './ui/Reveal'
-import { experiences } from '../data/content'
+import { useLang } from '../i18n'
 
 export default function Experience() {
+  const { t, c } = useLang()
   return (
     <section id="experience" className="section">
       <div className="container-x">
         <SectionHeader
-          eyebrow="Experience"
-          title="Where I've worked"
-          description="Applied AI roles building and shipping real systems."
+          eyebrow={t.experience.eyebrow}
+          title={t.experience.title}
+          description={t.experience.description}
         />
 
         <div className="mt-8 space-y-5">
-          {experiences.map((exp, i) => (
+          {c.experiences.map((exp, i) => (
             <Reveal key={exp.role} delay={i * 0.06}>
               <article className="card group grid gap-6 p-6 hover:border-navy/30 hover:shadow-xl hover:shadow-navy/5 sm:grid-cols-[200px_1fr] sm:p-8">
                 <div className="sm:border-r sm:border-line sm:pr-6">

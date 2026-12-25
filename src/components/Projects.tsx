@@ -2,30 +2,32 @@ import { ArrowUpRight, Github, ExternalLink, Lock, PlayCircle } from 'lucide-rea
 import SectionHeader from './ui/SectionHeader'
 import Reveal from './ui/Reveal'
 import ProjectMedia from './ProjectMedia'
-import { projects, moreProjects } from '../data/content'
+import { useLang } from '../i18n'
 
 export default function Projects() {
+  const { t, c } = useLang()
+  const { projects, moreProjects } = c
   return (
     <section id="projects" className="section bg-grid">
       <div className="container-x">
         <SectionHeader
-          eyebrow="Projects"
-          title="Selected work"
-          description="A few systems I've designed and built end-to-end."
+          eyebrow={t.projects.eyebrow}
+          title={t.projects.title}
+          description={t.projects.description}
         />
 
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {projects.map((p, i) => (
             <Reveal key={p.title} delay={i * 0.08}>
               <article className="card group flex h-full flex-col p-6 hover:-translate-y-1.5 hover:border-navy/30 hover:shadow-2xl hover:shadow-navy/10">
-                {p.media && <ProjectMedia media={p.media} title={p.title} />}
+                {p.media && <ProjectMedia media={p.media} label={`${p.title} - ${t.projects.demoVideo}`} />}
 
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-2">
                     <span className="chip border-accent/20 bg-accent/5 text-accent">
                       {String(i + 1).padStart(2, '0')}
                     </span>
-                    {p.inProgress && <span className="chip">In progress</span>}
+                    {p.inProgress && <span className="chip">{t.projects.inProgress}</span>}
                   </div>
                   <ArrowUpRight
                     size={18}
@@ -61,9 +63,9 @@ export default function Projects() {
                       {!p.github && p.private && (
                         <span
                           className="inline-flex items-center gap-1.5 text-muted"
-                          title="Source code is in a private repository"
+                          title={t.projects.privateTitle}
                         >
-                          <Lock size={14} /> Private repo
+                          <Lock size={14} /> {t.projects.privateRepo}
                         </span>
                       )}
                       {p.demo && (
@@ -75,11 +77,11 @@ export default function Projects() {
                         >
                           {p.media?.kind === 'video' ? (
                             <>
-                              <PlayCircle size={15} /> Watch demo
+                              <PlayCircle size={15} /> {t.projects.watchDemo}
                             </>
                           ) : (
                             <>
-                              <ExternalLink size={15} /> Live demo
+                              <ExternalLink size={15} /> {t.projects.liveDemo}
                             </>
                           )}
                         </a>
@@ -100,7 +102,7 @@ export default function Projects() {
         </div>
 
         <p className="mt-8 text-sm text-muted">
-          More on GitHub:{' '}
+          {t.projects.more}{' '}
           {moreProjects.map((m, i) => (
             <span key={m.title}>
               {i > 0 && ' · '}

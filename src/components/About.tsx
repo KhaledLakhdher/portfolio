@@ -1,34 +1,20 @@
 import { Cpu, Boxes, MessagesSquare } from 'lucide-react'
 import SectionHeader from './ui/SectionHeader'
 import Reveal from './ui/Reveal'
-import { profile } from '../data/content'
+import { useLang } from '../i18n'
 
-const focus = [
-  {
-    icon: MessagesSquare,
-    title: 'Grounded LLMs & RAG',
-    body: 'Retrieval-augmented assistants with hallucination guards, tool-calling, and semantic search.',
-  },
-  {
-    icon: Cpu,
-    title: 'Deep Learning',
-    body: 'NLP, speech (ASR/TTS), and computer vision - fine-tuning and shipping real models.',
-  },
-  {
-    icon: Boxes,
-    title: 'Full-Stack Delivery',
-    body: 'Containerized apps with Python backends, React frontends, and clean APIs.',
-  },
-]
+const icons = [MessagesSquare, Cpu, Boxes]
 
 export default function About() {
+  const { t, c } = useLang()
+  const focus = t.about.focus.map((f, i) => ({ ...f, icon: icons[i] }))
   return (
     <section id="about" className="section bg-grid">
       <div className="container-x">
         <SectionHeader
-          eyebrow="About"
-          title="Turning models into products"
-          description={profile.summary}
+          eyebrow={t.about.eyebrow}
+          title={t.about.title}
+          description={c.profile.summary}
         />
 
         <div className="mt-8 grid gap-4 sm:grid-cols-3">

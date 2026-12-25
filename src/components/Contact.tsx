@@ -1,8 +1,10 @@
 import { Mail, Linkedin, MapPin, Phone, FileDown, ArrowUpRight } from 'lucide-react'
 import Reveal from './ui/Reveal'
-import { profile } from '../data/content'
+import { useLang } from '../i18n'
 
 export default function Contact() {
+  const { t, c } = useLang()
+  const profile = c.profile
   return (
     <section id="contact" className="section">
       <div className="container-x">
@@ -13,13 +15,12 @@ export default function Contact() {
             <div className="pointer-events-none absolute -bottom-20 -left-10 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
 
             <div className="relative">
-              <span className="eyebrow text-white/70">Contact</span>
+              <span className="eyebrow text-white/70">{t.contact.eyebrow}</span>
               <h2 className="mx-auto mt-4 max-w-2xl text-3xl font-extrabold tracking-tight sm:text-4xl">
-                Let's build something intelligent together.
+                {t.contact.title}
               </h2>
               <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-paper/70 sm:text-base">
-                Open to AI / ML engineering roles, internships, and freelance work. The fastest way
-                to reach me is email or LinkedIn.
+                {t.contact.body}
               </p>
 
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -42,7 +43,7 @@ export default function Contact() {
                   download
                   className="btn border border-white/25 text-paper hover:bg-white/10"
                 >
-                  <FileDown size={16} /> Resume (EN)
+                  <FileDown size={16} /> {t.contact.resumeEn}
                 </a>
               </div>
 
@@ -57,7 +58,7 @@ export default function Contact() {
                   <Phone size={14} /> {profile.phone}
                 </a>
                 <a href={profile.resumeFr} download className="inline-flex items-center gap-1.5 hover:text-white">
-                  <FileDown size={14} /> CV (FR)
+                  <FileDown size={14} /> {t.contact.resumeFr}
                 </a>
               </div>
             </div>

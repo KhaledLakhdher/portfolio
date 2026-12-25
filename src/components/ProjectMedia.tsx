@@ -3,7 +3,7 @@ import { useReducedMotion } from 'framer-motion'
 import type { ProjectMedia as Media } from '../data/content'
 
 /** Visual proof at the top of a project card: a muted looping demo, a screenshot, or a result chart. */
-export default function ProjectMedia({ media, title }: { media: Media; title: string }) {
+export default function ProjectMedia({ media, label }: { media: Media; label: string }) {
   const reduce = useReducedMotion()
   const videoRef = useRef<HTMLVideoElement>(null)
 
@@ -32,7 +32,7 @@ export default function ProjectMedia({ media, title }: { media: Media; title: st
           loop
           playsInline
           preload="none"
-          aria-label={`${title} demo video`}
+          aria-label={label}
           className="aspect-video w-full object-cover"
         />
       </div>

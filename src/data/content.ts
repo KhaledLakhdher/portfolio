@@ -13,7 +13,7 @@ export const profile = {
   resumeFr: '/resume/Khaled_Lakhdher_CV_FR.pdf',
   avatar: '/khaled.jpg',
   github: 'https://github.com/KhaledLakhdher',
-  availability: 'Available now · Open to AI / LLM engineering roles · France, Europe, Gulf or remote',
+  availability: 'Available now · Open to AI / LLM engineering roles',
 }
 
 // Headline numbers shown under the hero. Keep them verifiable from the projects below.

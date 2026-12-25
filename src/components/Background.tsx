@@ -1,15 +1,17 @@
 import { GraduationCap, Award, Languages as LangIcon } from 'lucide-react'
 import SectionHeader from './ui/SectionHeader'
 import Reveal from './ui/Reveal'
-import { education, certifications, languages } from '../data/content'
+import { useLang } from '../i18n'
 
 export default function Background() {
+  const { t, c } = useLang()
+  const { education, certifications, languages } = c
   return (
     <section id="background" className="section bg-grid">
       <div className="container-x">
         <SectionHeader
-          eyebrow="Background"
-          title="Education & credentials"
+          eyebrow={t.background.eyebrow}
+          title={t.background.title}
         />
 
         <div className="mt-8 grid gap-5 lg:grid-cols-3">
@@ -18,7 +20,7 @@ export default function Background() {
             <div className="card h-full p-6">
               <div className="flex items-center gap-2 text-navy">
                 <GraduationCap size={18} />
-                <h3 className="text-sm font-semibold uppercase tracking-wider">Education</h3>
+                <h3 className="text-sm font-semibold uppercase tracking-wider">{t.background.education}</h3>
               </div>
               <div className="mt-5 space-y-5">
                 {education.map((e) => (
@@ -38,7 +40,7 @@ export default function Background() {
             <div className="card h-full p-6">
               <div className="flex items-center gap-2 text-navy">
                 <Award size={18} />
-                <h3 className="text-sm font-semibold uppercase tracking-wider">Certifications</h3>
+                <h3 className="text-sm font-semibold uppercase tracking-wider">{t.background.certifications}</h3>
               </div>
               <ul className="mt-5 space-y-3">
                 {certifications.map((c) => (
@@ -61,7 +63,7 @@ export default function Background() {
             <div className="card h-full p-6">
               <div className="flex items-center gap-2 text-navy">
                 <LangIcon size={18} />
-                <h3 className="text-sm font-semibold uppercase tracking-wider">Languages</h3>
+                <h3 className="text-sm font-semibold uppercase tracking-wider">{t.background.languages}</h3>
               </div>
               <ul className="mt-5 space-y-4">
                 {languages.map((l) => (

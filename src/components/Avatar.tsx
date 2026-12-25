@@ -1,9 +1,11 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { Sparkles, Bot } from 'lucide-react'
-import { profile } from '../data/content'
+import { useLang } from '../i18n'
 
 export default function Avatar() {
   const reduce = useReducedMotion()
+  const { t, c } = useLang()
+  const profile = c.profile
   const float = reduce ? {} : { y: [0, -10, 0] }
 
   return (
@@ -27,7 +29,7 @@ export default function Avatar() {
       <div className="relative h-full w-full overflow-hidden rounded-[2.2rem] border border-white/60 bg-white shadow-2xl shadow-navy/15 ring-1 ring-line">
         <img
           src={profile.avatar}
-          alt={`${profile.name} - developer`}
+          alt={`${profile.name} - ${t.avatarAlt}`}
           className="h-full w-full object-cover"
           loading="eager"
           width={380}
@@ -44,7 +46,7 @@ export default function Avatar() {
         <span className="grid h-7 w-7 place-items-center rounded-lg bg-accent/10 text-accent">
           <Bot size={16} />
         </span>
-        <span className="text-xs font-semibold text-navy">AI Engineer</span>
+        <span className="text-xs font-semibold text-navy">{t.avatarChip}</span>
       </motion.div>
 
       <motion.div

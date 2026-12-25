@@ -4,20 +4,13 @@ import { Bot, Send, Sparkles, ShieldCheck, Database, User } from 'lucide-react'
 import SectionHeader from './ui/SectionHeader'
 import Reveal from './ui/Reveal'
 import { retrieve } from '../data/knowledge'
+import { useLang } from '../i18n'
 
 type Message = { id: number; role: 'user' | 'assistant'; content: string; offline?: boolean }
 
-const suggestions = [
-  'What did Khaled do at CTT?',
-  'Explain the Hotel Mind project',
-  'What are his strongest skills?',
-  'Which certifications does he have?',
-]
-
-const greeting =
-  "Hi! I'm Khaled's AI assistant, grounded in his CV. Ask me about his experience, projects, or skills - I'll only answer from what's on his portfolio."
-
 export default function Chat() {
+  const { t } = useLang()
+  const { suggestions, greeting } = t.chat
   const [messages, setMessages] = useState<Message[]>([])
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
@@ -72,15 +65,15 @@ export default function Chat() {
           {/* Left: pitch */}
           <div className="lg:sticky lg:top-24">
             <SectionHeader
-              eyebrow="AI Assistant"
-              title="Chat with my AI"
-              description="A retrieval-grounded assistant that answers from my CV - the same pattern behind my Hotel Mind project, running live on this page."
+              eyebrow={t.chat.eyebrow}
+              title={t.chat.title}
+              description={t.chat.description}
             />
             <ul className="mt-6 space-y-3">
               {[
-                { icon: Database, text: 'Grounded in my portfolio content - no external data.' },
-                { icon: ShieldCheck, text: "Won't invent facts; says so when it doesn't know." },
-                { icon: Sparkles, text: 'Powered by an LLM, with an offline retrieval fallback.' },
+                { icon: Database, text: t.chat.features[0] },
+                { icon: ShieldCheck, text: t.chat.features[1] },
+                { icon: Sparkles, text: t.chat.features[2] },
               ].map((f) => (
                 <li key={f.text} className="flex items-start gap-3 text-sm text-muted">
                   <span className="mt-0.5 grid h-7 w-7 flex-none place-items-center rounded-lg bg-navy/5 text-navy">
@@ -101,10 +94,10 @@ export default function Chat() {
                   <Bot size={18} />
                 </span>
                 <div className="leading-tight">
-                  <p className="text-sm font-semibold text-navy">Khaled's AI</p>
+                  <p className="text-sm font-semibold text-navy">{t.chat.name}</p>
                   <p className="flex items-center gap-1.5 text-xs text-muted">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                    grounded in my CV
+                    {t.chat.status}
                   </p>
                 </div>
               </div>
@@ -121,7 +114,7 @@ export default function Chat() {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.25 }}
                     >
-                      <Bubble role={m.role} content={m.content} offline={m.offline} />
+                      <Bubble role={m.role} content={m.content} offline={m.offline ? t.chat.offline : undefined} />
                     </motion.div>
                   ))}
                 </AnimatePresence>
@@ -131,7 +124,7 @@ export default function Chat() {
                 {messages.length === 0 && !loading && (
                   <div className="pt-1">
                     <p className="mb-2 text-xs font-medium uppercase tracking-wider text-muted/70">
-                      Try asking
+                      {t.chat.tryAsking}
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {suggestions.map((s) => (
@@ -167,21 +160,21 @@ export default function Chat() {
                       }
                     }}
                     rows={1}
-                    placeholder="Ask about my experience, projects, skills…"
-                    aria-label="Ask the AI assistant"
+                    placeholder={t.chat.placeholder}
+                    aria-label={t.chat.inputLabel}
                     className="max-h-24 flex-1 resize-none bg-transparent py-1 text-[13px] text-ink outline-none placeholder:text-muted/60"
                   />
                   <button
                     type="submit"
                     disabled={!input.trim() || loading}
-                    aria-label="Send message"
+                    aria-label={t.chat.send}
                     className="grid h-7 w-7 flex-none place-items-center rounded-md bg-navy text-paper transition hover:bg-navy-600 disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <Send size={14} />
                   </button>
                 </div>
                 <p className="mt-1.5 px-1 text-[11px] text-muted/70">
-                  AI responses are grounded in Khaled's CV and may be imperfect.
+                  {t.chat.disclaimer}
                 </p>
               </form>
             </div>
@@ -199,7 +192,7 @@ function Bubble({
 }: {
   role: 'user' | 'assistant'
   content: string
-  offline?: boolean
+  offline?: string
 }) {
   const isUser = role === 'user'
   return (
@@ -221,7 +214,7 @@ function Bubble({
         {content}
         {offline && (
           <span className="mt-1.5 block text-[10px] font-medium uppercase tracking-wider text-muted/70">
-            offline retrieval mode
+            {offline}
           </span>
         )}
       </div>

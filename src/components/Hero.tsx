@@ -1,11 +1,13 @@
 import { motion } from 'framer-motion'
 import { ArrowUpRight, Github, Linkedin, Mail, MapPin } from 'lucide-react'
 import Avatar from './Avatar'
-import { profile, stats } from '../data/content'
+import { useLang } from '../i18n'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
 export default function Hero() {
+  const { t, c } = useLang()
+  const { profile, stats } = c
   return (
     <section id="top" className="relative overflow-hidden bg-grid">
       <div className="container-x grid min-h-[82vh] items-center gap-10 pt-24 pb-10 lg:grid-cols-[1.15fr_1fr]">
@@ -63,10 +65,10 @@ export default function Hero() {
             className="mt-8 flex flex-wrap items-center gap-3"
           >
             <a href="#projects" className="btn-primary">
-              View my work <ArrowUpRight size={16} />
+              {t.hero.work} <ArrowUpRight size={16} />
             </a>
             <a href="#contact" className="btn-ghost">
-              Get in touch
+              {t.hero.touch}
             </a>
           </motion.div>
 
@@ -99,7 +101,7 @@ export default function Hero() {
               href={`mailto:${profile.email}`}
               className="inline-flex items-center gap-1.5 hover:text-navy"
             >
-              <Mail size={15} /> Email
+              <Mail size={15} /> {t.hero.email}
             </a>
           </motion.div>
 

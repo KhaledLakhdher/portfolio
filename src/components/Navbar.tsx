@@ -1,20 +1,35 @@
 import { useEffect, useState } from 'react'
 import { Menu, X, FileDown } from 'lucide-react'
-import { profile } from '../data/content'
+import { useLang } from '../i18n'
 
-const links = [
-  { href: '#about', label: 'About' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#ai', label: 'Ask AI' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#background', label: 'Background' },
-  { href: '#contact', label: 'Contact' },
-]
+const sections = ['about', 'experience', 'projects', 'ai', 'skills', 'background', 'contact'] as const
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const { lang, setLang, t, c } = useLang()
+  const links = sections.map((s) => ({ href: `#${s}`, label: t.nav[s] }))
+  const resume = lang === 'fr' ? c.profile.resumeFr : c.profile.resumeEn
+  const langToggle = (
+    <button
+      type="button"
+      onClick={() => setLang(lang === 'fr' ? 'en' : 'fr')}
+      aria-label={t.switchTo}
+      title={t.switchTo}
+      className="flex h-9 items-center rounded-lg border border-line text-xs font-semibold"
+    >
+      {(['en', 'fr'] as const).map((l) => (
+        <span
+          key={l}
+          className={`px-2.5 py-1.5 uppercase transition ${
+            lang === l ? 'rounded-md bg-navy text-paper' : 'text-muted hover:text-navy'
+          }`}
+        >
+          {l}
+        </span>
+      ))}
+    </button>
+  )
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -47,18 +62,22 @@ export default function Navbar() {
               {l.label}
             </a>
           ))}
-          <a href={profile.resumeEn} download className="btn-primary text-sm">
-            <FileDown size={16} /> Resume
+          {langToggle}
+          <a href={resume} download className="btn-primary text-sm">
+            <FileDown size={16} /> {t.resume}
           </a>
         </div>
 
-        <button
-          aria-label="Toggle menu"
-          className="grid h-10 w-10 place-items-center rounded-lg border border-line text-navy md:hidden"
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <X size={18} /> : <Menu size={18} />}
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          {langToggle}
+          <button
+            aria-label={t.toggleMenu}
+            className="grid h-10 w-10 place-items-center rounded-lg border border-line text-navy"
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
       </nav>
 
       {open && (
@@ -75,12 +94,12 @@ export default function Navbar() {
               </a>
             ))}
             <a
-              href={profile.resumeEn}
+              href={resume}
               download
               className="btn-primary mt-2 self-start text-sm"
               onClick={() => setOpen(false)}
             >
-              <FileDown size={16} /> Resume
+              <FileDown size={16} /> {t.resume}
             </a>
           </div>
         </div>
