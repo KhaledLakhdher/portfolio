@@ -59,12 +59,13 @@ export default function Chat() {
   }
 
   return (
-    <section id="ai" className="section">
+    <section id="ai" className="section border-t border-line">
       <div className="container-x">
-        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
           {/* Left: pitch */}
           <div className="lg:sticky lg:top-24">
             <SectionHeader
+              index="04"
               eyebrow={t.chat.eyebrow}
               title={t.chat.title}
               description={t.chat.description}
@@ -75,8 +76,8 @@ export default function Chat() {
                 { icon: ShieldCheck, text: t.chat.features[1] },
                 { icon: Sparkles, text: t.chat.features[2] },
               ].map((f) => (
-                <li key={f.text} className="flex items-start gap-3 text-sm text-muted">
-                  <span className="mt-0.5 grid h-7 w-7 flex-none place-items-center rounded-lg bg-navy/5 text-navy">
+                <li key={f.text} className="flex items-start gap-3 text-[14px] text-fg-soft">
+                  <span className="mt-0.5 grid h-7 w-7 flex-none place-items-center rounded-md border border-line bg-surface-2 text-accent-soft">
                     <f.icon size={15} />
                   </span>
                   {f.text}
@@ -87,15 +88,15 @@ export default function Chat() {
 
           {/* Right: chat card */}
           <Reveal>
-            <div className="card flex h-[540px] flex-col overflow-hidden !bg-white p-0 shadow-xl shadow-navy/5">
+            <div className="flex h-[540px] flex-col overflow-hidden rounded-xl2 border border-line-strong bg-surface shadow-lift">
               {/* header */}
               <div className="flex items-center gap-3 border-b border-line px-5 py-3.5">
-                <span className="grid h-9 w-9 place-items-center rounded-xl bg-navy text-paper">
+                <span className="grid h-9 w-9 place-items-center rounded-lg border border-accent/30 bg-accent/10 text-accent-soft">
                   <Bot size={18} />
                 </span>
                 <div className="leading-tight">
-                  <p className="text-sm font-semibold text-navy">{t.chat.name}</p>
-                  <p className="flex items-center gap-1.5 text-xs text-muted">
+                  <p className="text-sm font-semibold text-fg">{t.chat.name}</p>
+                  <p className="flex items-center gap-1.5 font-mono text-[11px] text-fg-muted">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                     {t.chat.status}
                   </p>
@@ -123,7 +124,7 @@ export default function Chat() {
 
                 {messages.length === 0 && !loading && (
                   <div className="pt-1">
-                    <p className="mb-2 text-xs font-medium uppercase tracking-wider text-muted/70">
+                    <p className="mb-2 font-mono text-[10.5px] uppercase tracking-[0.18em] text-fg-faint">
                       {t.chat.tryAsking}
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -131,7 +132,7 @@ export default function Chat() {
                         <button
                           key={s}
                           onClick={() => sendMessage(s)}
-                          className="chip text-left transition hover:border-navy/40 hover:text-navy"
+                          className="rounded-lg border border-line bg-white/[0.03] px-3 py-1.5 text-left text-[12.5px] text-fg-soft transition hover:border-line-strong hover:text-fg"
                         >
                           {s}
                         </button>
@@ -149,7 +150,7 @@ export default function Chat() {
                 }}
                 className="border-t border-line p-2.5"
               >
-                <div className="flex items-end gap-2 rounded-lg border border-line bg-paper px-2.5 py-1 focus-within:border-navy/40">
+                <div className="flex items-end gap-2 rounded-lg border border-line bg-surface-2 px-2.5 py-1 focus-within:border-accent/50">
                   <textarea
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
@@ -162,18 +163,18 @@ export default function Chat() {
                     rows={1}
                     placeholder={t.chat.placeholder}
                     aria-label={t.chat.inputLabel}
-                    className="max-h-24 flex-1 resize-none bg-transparent py-1 text-[13px] text-ink outline-none placeholder:text-muted/60"
+                    className="max-h-24 flex-1 resize-none bg-transparent py-1 text-[13px] text-fg outline-none placeholder:text-fg-faint"
                   />
                   <button
                     type="submit"
                     disabled={!input.trim() || loading}
                     aria-label={t.chat.send}
-                    className="grid h-7 w-7 flex-none place-items-center rounded-md bg-navy text-paper transition hover:bg-navy-600 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="grid h-7 w-7 flex-none place-items-center rounded-md bg-fg text-canvas transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <Send size={14} />
                   </button>
                 </div>
-                <p className="mt-1.5 px-1 text-[11px] text-muted/70">
+                <p className="mt-1.5 px-1 text-[11px] text-fg-faint">
                   {t.chat.disclaimer}
                 </p>
               </form>
@@ -199,7 +200,7 @@ function Bubble({
     <div className={`flex items-end gap-2 ${isUser ? 'flex-row-reverse' : ''}`}>
       <span
         className={`grid h-7 w-7 flex-none place-items-center rounded-full ${
-          isUser ? 'bg-navy/10 text-navy' : 'bg-navy text-paper'
+          isUser ? 'bg-white/10 text-fg' : 'border border-accent/30 bg-accent/10 text-accent-soft'
         }`}
       >
         {isUser ? <User size={14} /> : <Bot size={14} />}
@@ -207,13 +208,13 @@ function Bubble({
       <div
         className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
           isUser
-            ? 'rounded-br-sm bg-navy text-paper'
-            : 'rounded-bl-sm border border-line bg-paper text-ink'
+            ? 'rounded-br-sm bg-accent-deep text-white'
+            : 'rounded-bl-sm border border-line bg-surface-2 text-fg-soft'
         }`}
       >
         {content}
         {offline && (
-          <span className="mt-1.5 block text-[10px] font-medium uppercase tracking-wider text-muted/70">
+          <span className="mt-1.5 block font-mono text-[10px] uppercase tracking-wider text-fg-faint">
             {offline}
           </span>
         )}
@@ -225,14 +226,14 @@ function Bubble({
 function Typing() {
   return (
     <div className="flex items-end gap-2">
-      <span className="grid h-7 w-7 flex-none place-items-center rounded-full bg-navy text-paper">
+      <span className="grid h-7 w-7 flex-none place-items-center rounded-full border border-accent/30 bg-accent/10 text-accent-soft">
         <Bot size={14} />
       </span>
-      <div className="flex gap-1 rounded-2xl rounded-bl-sm border border-line bg-paper px-4 py-3">
+      <div className="flex gap-1 rounded-2xl rounded-bl-sm border border-line bg-surface-2 px-4 py-3">
         {[0, 1, 2].map((i) => (
           <span
             key={i}
-            className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted/60"
+            className="h-1.5 w-1.5 animate-bounce rounded-full bg-fg-muted"
             style={{ animationDelay: `${i * 0.15}s` }}
           />
         ))}

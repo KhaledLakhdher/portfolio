@@ -3,92 +3,78 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --grid-line: rgba(44, 62, 99, 0.06);
-  }
-
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    color-scheme: dark;
   }
 
   body {
-    @apply bg-paper text-ink font-sans antialiased;
+    @apply bg-canvas font-sans text-fg antialiased;
     overflow-x: hidden;
+    font-feature-settings: 'cv11', 'ss01';
   }
 
   ::selection {
-    background: rgba(59, 91, 219, 0.18);
+    background: rgba(107, 140, 255, 0.3);
+    color: #fff;
   }
 
-  /* Thin, refined scrollbar */
-  ::-webkit-scrollbar {
-    width: 10px;
+  :focus-visible {
+    outline: 2px solid #6b8cff;
+    outline-offset: 3px;
+    border-radius: 6px;
   }
-  ::-webkit-scrollbar-thumb {
-    background: #c7ccd4;
-    border-radius: 8px;
-    border: 3px solid #f7f8fa;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #aab1bd;
-  }
+
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: #08090c; }
+  ::-webkit-scrollbar-thumb { background: #22262f; border-radius: 8px; border: 3px solid #08090c; }
+  ::-webkit-scrollbar-thumb:hover { background: #2f3440; }
 }
 
 @layer components {
-  .container-x {
-    @apply mx-auto w-full max-w-content px-6 sm:px-8;
-  }
+  .container-x { @apply mx-auto w-full max-w-content px-5 sm:px-8; }
+  .section { @apply relative py-20 sm:py-28; }
 
-  .section {
-    @apply py-10 sm:py-14;
-  }
+  /* Small mono label above headings */
+  .eyebrow { @apply inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-fg-muted; }
+  .heading { @apply text-[1.9rem] font-semibold leading-[1.12] tracking-[-0.025em] text-fg sm:text-[2.6rem]; }
 
-  .eyebrow {
-    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent;
-  }
+  .panel { @apply rounded-xl2 border border-line bg-surface shadow-soft; }
+  .hairline { @apply border-line; }
 
-  .heading {
-    @apply font-sans text-3xl font-bold tracking-tight text-navy sm:text-4xl;
-  }
+  .tag { @apply inline-flex items-center gap-1.5 rounded-md border border-line bg-white/[0.03] px-2 py-[3px] font-mono text-[11px] text-fg-soft; }
 
-  .card {
-    @apply rounded-2xl border border-line bg-white/70 backdrop-blur-sm transition duration-300;
-  }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition duration-200; }
+  .btn-primary { @apply btn bg-fg text-canvas hover:bg-white; }
+  .btn-secondary { @apply btn border border-line-strong bg-white/[0.03] text-fg hover:border-white/25 hover:bg-white/[0.06]; }
 
-  .chip {
-    @apply inline-flex items-center rounded-full border border-line bg-white px-3 py-1 text-xs font-medium text-muted;
-  }
-
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition duration-200;
-  }
-  .btn-primary {
-    @apply btn bg-navy text-paper hover:bg-navy-600 hover:shadow-lg hover:shadow-navy/20;
-  }
-  .btn-ghost {
-    @apply btn border border-line bg-white text-navy hover:border-navy/40 hover:bg-white;
-  }
-
-  .link-underline {
-    @apply relative after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-current after:transition-all after:duration-300 hover:after:w-full;
-  }
+  .link { @apply text-fg-soft transition hover:text-fg; }
 }
 
-/* Subtle dotted background used behind sections */
-.bg-grid {
-  background-image: radial-gradient(var(--grid-line) 1px, transparent 1px);
-  background-size: 22px 22px;
+/* Faint engineering grid, faded at the edges */
+.bg-grid-fade {
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+}
+
+/* Gradient text used sparingly (one word in the hero) */
+.text-gradient {
+  background: linear-gradient(100deg, #eceef3 10%, #93abff 55%, #a48bff 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;

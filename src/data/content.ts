@@ -77,6 +77,8 @@ export type ProjectMedia =
 export type Project = {
   title: string
   blurb: string
+  /** The problem the project answers, in one sentence. */
+  problem: string
   bullets: string[]
   tags: string[]
   featured?: boolean
@@ -92,6 +94,7 @@ const allProjects: Project[] = [
     title: 'Nexus AI - Artificial Intelligence Employee Management Platform',
     blurb:
       'A multi-tenant platform where LLM agents are governed like employees - scoped permissions, vector memory, orchestration, and per-agent cost tracking.',
+    problem: "Autonomous LLM agents need the same guardrails as employees: scoped permissions, memory, oversight and a budget.",
     bullets: [
       'Engineered a multi-tenant full-stack platform (FastAPI, PostgreSQL/pgvector, Redis, Next.js, TypeScript) where LLM agents are governed like employees: scoped IAM-style permissions enforced at the tool-execution boundary, hierarchical vector memory with semantic recall, and a provider-agnostic model gateway (Anthropic / OpenRouter-Gemini) with per-agent cost tracking.',
       'Engineered a multi-agent orchestration engine over a Redis Streams message bus with real-time WebSocket monitoring and an append-only audit log, running live agents for a fraction of a cent per run.',
@@ -106,6 +109,7 @@ const allProjects: Project[] = [
     title: 'Steam Player Forecaster - Production MLOps Pipeline',
     blurb:
       'A production MLOps pipeline forecasting Steam player counts, with a versioned model registry, drift-triggered retraining, and live monitoring.',
+    problem: "A forecasting model quietly degrades once live data drifts away from the data it was trained on.",
     bullets: [
       'Engineered a reproducible ML lifecycle (scikit-learn, MLflow, FastAPI, Pandera, Docker): time-based training, a versioned model registry with @champion promotion, and a registry-backed prediction API with schema-validated inputs.',
       'Added production monitoring - PSI drift detection with an automated champion/challenger retraining loop (GitHub Actions) and a CI eval gate - plus a Streamlit dashboard and a scheduled collector that keeps the system live.',
@@ -120,6 +124,7 @@ const allProjects: Project[] = [
     title: 'CodeReview Evaluation - Benchmarked LLM Code Reviewer',
     blurb:
       'An AI code reviewer with a reproducible evaluation harness that separates localization from diagnosis, showing single-score benchmarks overstate true LLM capability.',
+    problem: "A single \"bug detection\" score makes LLM code reviewers look more capable than they really are.",
     bullets: [
       'Developed an AI code-review pipeline (Claude API, structured JSON findings) and a reproducible evaluation harness on a normalized BugsInPy dataset (501 real Python bugs with ground-truth fixes), scoring localization and diagnosis as separate metrics via an LLM-as-judge.',
       'On 49 real bugs, showed a single "bug-detection" score overstates true capability ~1.8× (78% localization vs 43% diagnosis); compared 3 model tiers (Opus / Sonnet / Haiku) on the same 24 bugs, and shipped an interactive Streamlit demo. Small samples, so the result is directional.',
@@ -134,6 +139,7 @@ const allProjects: Project[] = [
     title: 'Hotel Mind - Multi-Agent Travel Assistant',
     blurb:
       'A multilingual, multi-agent hotel search and booking assistant grounded entirely in live SOAP data, so it never invents a price, a room, or a booking.',
+    problem: "An LLM answering from memory will invent prices, rooms and bookings, which is unacceptable for a real booking flow.",
     bullets: [
       'Orchestrated 9 specialized LangChain/LangGraph agents across 32+ tools and 10 real SOAP endpoints (live hotel search, pricing, rooms, capacity, bookings), so every answer is grounded in tool output, never invented by the LLM, in any language the user writes in.',
       'Built a hybrid booking flow: AI-driven search and context-aware conversation (pronouns, follow-ups, city switches) hands off to a UI form for guest details and a sandboxed SOAP reservation returning a real voucher, on a full-stack FastAPI + Next.js app with LangSmith tracing.',
@@ -148,6 +154,7 @@ const allProjects: Project[] = [
     title: 'Personalized Voice Assistant',
     blurb:
       'A personalized voice assistant combining speech-to-text, text-to-speech, and realistic voice cloning.',
+    problem: "Off-the-shelf voice assistants sound generic; this one answers in a personalized, natural voice.",
     bullets: [
       'Fine-tuned Whisper (STT) and SpeechT5 (TTS) for a personalized voice pipeline.',
       'Realistic voice cloning via CSM-1B for natural, on-brand responses.',
@@ -161,6 +168,7 @@ const allProjects: Project[] = [
     title: 'DecisionFlow - AI Business Analyst',
     blurb:
       'Upload a spreadsheet, get a data warehouse: cleaning, a star schema, forecasts, and an analyst you can ask questions.',
+    problem: "Business teams have spreadsheets, not data warehouses, and AI analysts tend to guess when the data cannot answer.",
     bullets: [
       'Engineered a multi-tenant analytics platform (FastAPI, PostgreSQL, DuckDB, Polars, Redis, Next.js, TypeScript) carrying an uploaded CSV through a raw → clean → star pipeline, with tenant isolation enforced by PostgreSQL row-level security rather than application checks.',
       'Engineered the analytics layer: foreign keys inferred from value containment, Holt-Winters forecasting, MAD anomaly detection, and RFM churn scoring, fronted by a Gemini narrative layer whose generated SQL clears a three-layer sandbox and refuses rather than guesses when the data cannot support an answer.',
@@ -175,6 +183,7 @@ const allProjects: Project[] = [
     title: 'Text-to-SQL with Guardrails',
     blurb:
       'A correctness-and-safety harness for LLM-generated SQL: it measures how often and how the model is wrong, and the answer can never be a DROP TABLE.',
+    problem: "LLM-generated SQL can return a silently wrong number, or a query that should never run.",
     bullets: [
       'Built a deliberately nasty analytics schema seeded with 8 production correctness traps (soft deletes, join fan-out, multi-currency, fiscal year…); 4 of them return a silently wrong number rather than an error, with the error measured on the seeded data.',
       'Enforced safety as layers, not prompt text: a read-only database role, AST inspection with sqlglot (single SELECT, table allowlist, function denylist), an injected LIMIT and an EXPLAIN cost ceiling, plus a 150-pair evaluation set and 168 passing tests.',
@@ -188,8 +197,8 @@ const allProjects: Project[] = [
   },
 ]
 
-// Display order: strongest proof first (live demo, production system, headline result).
-const projectOrder = ['DecisionFlow', 'Hotel Mind', 'CodeReview', 'Nexus AI', 'Text-to-SQL', 'Steam', 'Voice']
+// Display order: Hotel Mind is the flagship and is rendered first, full width.
+const projectOrder = ['Hotel Mind', 'DecisionFlow', 'Nexus AI', 'CodeReview', 'Steam', 'Text-to-SQL', 'Voice']
 export const projects: Project[] = projectOrder.map((key) => {
   const p = allProjects.find((x) => x.title.includes(key))
   if (!p) throw new Error(`projectOrder: no project matches "${key}"`)
@@ -208,36 +217,31 @@ export const moreProjects = [
 
 export type SkillGroup = { label: string; items: string[] }
 
+// Grouped by domain. Every item appears in the experience or projects above.
 export const skills: SkillGroup[] = [
   {
-    label: 'Programming Languages',
-    items: ['Python', 'SQL', 'TypeScript', 'JavaScript', 'Java', 'C'],
+    label: 'AI & Machine Learning',
+    items: ['PyTorch', 'TensorFlow', 'scikit-learn', 'Hugging Face', 'Transformers', 'MLflow', 'LightGBM', 'NLP', 'Deep Learning'],
   },
   {
-    label: 'AI & LLM Engineering',
-    items: ['PyTorch', 'TensorFlow', 'Transformers', 'Hugging Face', 'scikit-learn', 'LangChain', 'LangGraph'],
+    label: 'LLMs & Generative AI',
+    items: ['LangChain', 'LangGraph', 'LangSmith', 'RAG', 'AI Agents', 'Multi-Agent Systems', 'LLM-as-a-Judge', 'Claude API', 'Gemini'],
   },
   {
-    label: 'Backend & Data',
-    items: ['FastAPI', 'Django', 'Flask', 'PostgreSQL', 'Pandas', 'NumPy'],
+    label: 'Backend Development',
+    items: ['Python', 'FastAPI', 'Django', 'Flask', 'SOAP & REST APIs', 'WebSockets', 'Pandas', 'NumPy', 'Polars', 'Java', 'C'],
   },
   {
-    label: 'Frontend, Cloud & Tools',
-    items: ['Next.js', 'React.js', 'Tailwind CSS', 'Docker', 'AWS', 'Git', 'GitHub', 'Power BI', 'Streamlit', 'Postman'],
+    label: 'Frontend Development',
+    items: ['TypeScript', 'JavaScript', 'React', 'Next.js', 'Tailwind CSS', 'Streamlit'],
   },
   {
-    label: 'Concepts & Methods',
-    items: [
-      'Large Language Models (LLMs)',
-      'RAG (Retrieval-Augmented Generation)',
-      'AI Agents',
-      'Agentic AI',
-      'Multi-Agent Systems',
-      'Natural Language Processing (NLP)',
-      'Machine Learning (ML)',
-      'Deep Learning (DL)',
-      'Agile/Scrum',
-    ],
+    label: 'Databases & Vector Search',
+    items: ['SQL', 'PostgreSQL', 'pgvector', 'DuckDB', 'Redis'],
+  },
+  {
+    label: 'DevOps & Tools',
+    items: ['Docker', 'AWS', 'GitHub Actions', 'Git', 'GitHub', 'Postman', 'Power BI', 'Agile/Scrum'],
   },
 ]
 

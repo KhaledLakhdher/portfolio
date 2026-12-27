@@ -7,6 +7,7 @@ export type Lang = 'en' | 'fr'
 const ui = {
   en: {
     nav: {
+      home: 'Home',
       about: 'About',
       experience: 'Experience',
       projects: 'Projects',
@@ -18,12 +19,18 @@ const ui = {
     resume: 'Resume',
     toggleMenu: 'Toggle menu',
     switchTo: 'Passer en français',
-    hero: { work: 'View my work', touch: 'Get in touch', email: 'Email' },
+    hero: { work: 'View projects', resume: 'Download resume', email: 'Email', based: 'Based in' },
     avatarAlt: 'developer',
     avatarChip: 'AI Engineer',
     about: {
       eyebrow: 'About',
       title: 'Turning models into products',
+      statement: ['I build AI systems', 'that hold up in production:', 'grounded, measured, and shipped end to end.'],
+      facts: [
+        { k: 'Degree', v: 'Computer Engineering, AI & Data Science (EPI, 2026)' },
+        { k: 'Focus', v: 'LLMs, RAG, AI agents, ML pipelines' },
+        { k: 'Stack', v: 'Python, SQL, FastAPI, Docker, Next.js' },
+      ],
       focus: [
         {
           title: 'Grounded LLMs & RAG',
@@ -43,6 +50,7 @@ const ui = {
       eyebrow: 'Experience',
       title: "Where I've worked",
       description: 'Applied AI roles building and shipping real systems.',
+      roles: 'roles',
     },
     projects: {
       eyebrow: 'Projects',
@@ -55,6 +63,16 @@ const ui = {
       liveDemo: 'Live demo',
       more: 'More on GitHub:',
       demoVideo: 'demo video',
+      flagship: 'Flagship project',
+      problem: 'Problem',
+      approach: 'How it is built',
+      stack: 'Stack',
+      code: 'Code',
+      hotelFacts: [
+        { v: '32+', k: 'tools' },
+        { v: '10', k: 'live SOAP endpoints' },
+        { v: 'Any', k: 'language' },
+      ],
     },
     chat: {
       eyebrow: 'AI Assistant',
@@ -86,7 +104,7 @@ const ui = {
     skills: {
       eyebrow: 'Skills',
       title: 'Tools I work with',
-      description: 'From model training to containerized deployment.',
+      description: 'From model training to containerized deployment, grouped by domain.',
     },
     background: {
       eyebrow: 'Background',
@@ -98,14 +116,18 @@ const ui = {
     contact: {
       eyebrow: 'Contact',
       title: "Let's build something intelligent together.",
+      github: 'GitHub',
+      copy: 'Copy email',
+      copied: 'Copied',
       body: 'Open to AI / ML engineering roles, internships, and freelance work. The fastest way to reach me is email or LinkedIn.',
       resumeEn: 'Resume (EN)',
       resumeFr: 'CV (FR)',
     },
-    footer: { built: 'Built with React, Three.js & Tailwind.', top: 'Back to top' },
+    footer: { built: 'Built with React, TypeScript & Tailwind.', top: 'Back to top' },
   },
   fr: {
     nav: {
+      home: 'Accueil',
       about: 'À propos',
       experience: 'Expérience',
       projects: 'Projets',
@@ -117,12 +139,18 @@ const ui = {
     resume: 'CV',
     toggleMenu: 'Ouvrir le menu',
     switchTo: 'Switch to English',
-    hero: { work: 'Voir mes projets', touch: 'Me contacter', email: 'E-mail' },
+    hero: { work: 'Voir les projets', resume: 'Télécharger le CV', email: 'E-mail', based: 'Basé à' },
     avatarAlt: 'développeur',
     avatarChip: 'Ingénieur IA',
     about: {
       eyebrow: 'À propos',
       title: 'Transformer des modèles en produits',
+      statement: ['Je construis des systèmes IA', 'qui tiennent en production :', 'fiables, mesurés et livrés de bout en bout.'],
+      facts: [
+        { k: 'Diplôme', v: 'Ingénieur informatique, IA & Data Science (EPI, 2026)' },
+        { k: 'Spécialités', v: 'LLM, RAG, agents IA, pipelines ML' },
+        { k: 'Stack', v: 'Python, SQL, FastAPI, Docker, Next.js' },
+      ],
       focus: [
         {
           title: 'LLM fiables & RAG',
@@ -142,6 +170,7 @@ const ui = {
       eyebrow: 'Expérience',
       title: "Où j'ai travaillé",
       description: "Des postes en IA appliquée, à construire et livrer de vrais systèmes.",
+      roles: 'postes',
     },
     projects: {
       eyebrow: 'Projets',
@@ -154,6 +183,16 @@ const ui = {
       liveDemo: 'Démo en ligne',
       more: 'Plus sur GitHub :',
       demoVideo: 'vidéo de démonstration',
+      flagship: 'Projet phare',
+      problem: 'Problème',
+      approach: 'Comment il est construit',
+      stack: 'Stack',
+      code: 'Code',
+      hotelFacts: [
+        { v: '32+', k: 'outils' },
+        { v: '10', k: 'services SOAP réels' },
+        { v: 'Toutes', k: 'les langues' },
+      ],
     },
     chat: {
       eyebrow: 'Assistant IA',
@@ -185,7 +224,7 @@ const ui = {
     skills: {
       eyebrow: 'Compétences',
       title: "Les outils que j'utilise",
-      description: "De l'entraînement des modèles au déploiement conteneurisé.",
+      description: "De l'entraînement des modèles au déploiement conteneurisé, par domaine.",
     },
     background: {
       eyebrow: 'Parcours',
@@ -197,11 +236,14 @@ const ui = {
     contact: {
       eyebrow: 'Contact',
       title: 'Construisons ensemble quelque chose d’intelligent.',
+      github: 'GitHub',
+      copy: "Copier l'e-mail",
+      copied: 'Copié',
       body: "Ouvert aux postes d'ingénieur IA / ML, aux stages et aux missions freelance. Le plus rapide pour me joindre : l'e-mail ou LinkedIn.",
       resumeEn: 'Resume (EN)',
       resumeFr: 'CV (FR)',
     },
-    footer: { built: 'Réalisé avec React, Three.js et Tailwind.', top: 'Retour en haut' },
+    footer: { built: 'Réalisé avec React, TypeScript et Tailwind.', top: 'Retour en haut' },
   },
 }
 

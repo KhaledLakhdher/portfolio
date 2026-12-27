@@ -59,7 +59,7 @@ export default defineConfig(({ mode }) => {
         output: {
           manualChunks(id) {
             if (!id.includes('node_modules')) return
-            if (id.includes('three') || id.includes('@react-three')) return 'three'
+            if (id.includes('react-icons')) return 'icons'
             if (id.includes('react') || id.includes('scheduler')) return 'react-vendor'
             if (id.includes('framer-motion')) return 'motion'
           },
