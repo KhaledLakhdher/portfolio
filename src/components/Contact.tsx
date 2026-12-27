@@ -34,7 +34,6 @@ export default function Contact() {
             <div className="relative">
               <span className="eyebrow">
                 <span className="text-accent">07</span>
-                <span className="h-px w-6 bg-line-strong" />
                 {t.contact.eyebrow}
               </span>
               <h2 className="mx-auto mt-5 max-w-2xl text-[2rem] font-semibold leading-[1.1] tracking-[-0.03em] text-fg sm:text-5xl">

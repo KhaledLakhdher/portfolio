@@ -14,7 +14,6 @@ export default function SectionHeader({ index, eyebrow, title, description, clas
     <Reveal className={`max-w-2xl ${className}`}>
       <span className="eyebrow">
         {index && <span className="text-accent">{index}</span>}
-        {index && <span className="h-px w-6 bg-line-strong" />}
         {eyebrow}
       </span>
       <h2 className="heading mt-4">{title}</h2>

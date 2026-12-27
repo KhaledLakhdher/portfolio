@@ -56,7 +56,6 @@ function CaseStudy({ p, index, flip }: { p: Project; index: number; flip: boolea
         <div>
           <div className="flex items-center gap-3 font-mono text-[11px]">
             <span style={{ color: hue }}>{String(index).padStart(2, '0')}</span>
-            <span className="h-px w-8 bg-line-strong" />
             {p.inProgress && <span className="text-fg-muted">{t.projects.inProgress}</span>}
           </div>
           <h3 className="mt-3 text-[1.45rem] font-semibold leading-tight tracking-[-0.02em] text-fg">{shortName(p)}</h3>
